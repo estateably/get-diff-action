@@ -17,9 +17,9 @@ export const setResult = (diffs: DiffResult[], skipped: boolean, logger: Logger)
   const deletions  = sumResults(diffs, item => 'deletions' in item ? item.deletions : 0);
   const getValue   = (setting: { name: string, value: () => number | string }): string => skipped ? getInput(`${setting.name.toUpperCase()}_DEFAULT`) : `${setting.value()}`;
   const settings   = [
-    { name: 'diff', value: () => getDiffFiles(diffs, false), envNameSuffix: '' },
-    { name: 'filtered_diff', value: () => getDiffFiles(diffs, true) },
-    { name: 'matched_files', value: () => getMatchedFiles(diffs) },
+    // { name: 'diff', value: () => getDiffFiles(diffs, false), envNameSuffix: '' },
+    // { name: 'filtered_diff', value: () => getDiffFiles(diffs, true) },
+    // { name: 'matched_files', value: () => getMatchedFiles(diffs) },
     { name: 'count', value: () => diffs.length },
   ];
   if (getFileDiffFlag()) {
